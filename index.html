@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JobStar · Human Resources Expert</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/recharts/2.12.7/Recharts.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{min-height:100%;width:100%;overflow-x:hidden;}
+body{font-family:'Outfit',sans-serif;background:#050D1A;color:#fff;-webkit-font-smoothing:antialiased;touch-action:manipulation;}
+::-webkit-scrollbar{width:5px;height:5px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:rgba(200,160,88,0.25);border-radius:3px;}
+input,select,textarea,button{font-family:'Outfit',sans-serif;}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(200,160,88,0.5);outline-offset:1px;}
+button{cursor:pointer;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+@keyframes spin{to{transform:rotate(360deg);}}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.4;}}
+.fade-up{animation:fadeUp .28s ease;}
+.pulsing{animation:pulse 1.4s infinite;}
+.wordmark{font-family:'Barlow',sans-serif;font-weight:600;letter-spacing:.32em;text-transform:uppercase;}
+.gold-text{background:linear-gradient(135deg,#C8A058,#8A6428);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+.card{background:#0A1628;border:1px solid rgba(200,160,88,0.14);border-radius:12px;transition:border-color .15s;}
+.card:hover{border-color:rgba(200,160,88,0.3);}
+.btn-gold{background:linear-gradient(135deg,#C8A058,#8A6428);color:#050D1A;border:none;border-radius:8px;font-weight:600;transition:opacity .15s,transform .1s;}
+.btn-gold:hover{opacity:.9;}
+.btn-gold:active{transform:scale(.98);}
+.btn-ghost{background:transparent;color:#C8A058;border:1px solid rgba(200,160,88,0.4);border-radius:8px;font-weight:500;transition:background .15s;}
+.btn-ghost:hover{background:rgba(200,160,88,0.08);}
+.btn-danger{background:transparent;color:#E36B6B;border:1px solid rgba(227,107,107,0.45);border-radius:8px;font-weight:500;}
+.btn-danger:hover{background:rgba(227,107,107,0.08);}
+.field{width:100%;background:#0D1B30;border:1px solid rgba(200,160,88,0.18);border-radius:8px;color:#fff;padding:11px 13px;font-size:14.5px;}
+.field::placeholder{color:rgba(255,255,255,0.3);}
+.lbl{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,0.45);margin-bottom:6px;font-weight:500;}
+.nav-link{cursor:pointer;transition:all .15s;border-left:3px solid transparent;display:flex;align-items:center;gap:10px;padding:12px 18px;color:rgba(255,255,255,0.6);font-size:14.5px;font-weight:500;}
+.nav-link:hover{color:#C8A058;background:rgba(200,160,88,0.06);}
+.nav-link.active{color:#C8A058;background:rgba(200,160,88,0.1);border-left-color:#C8A058;}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;}
+.tbl th{text-align:left;padding:10px 12px;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,0.4);border-bottom:1px solid rgba(200,160,88,0.18);font-weight:600;}
+.tbl td{padding:11px 12px;border-bottom:1px solid rgba(255,255,255,0.05);}
+.tbl tr:last-child td{border-bottom:none;}
+.pill{display:inline-block;padding:3px 11px;border-radius:99px;font-size:12px;font-weight:600;}
+.step-dot{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;flex-shrink:0;}
+.dropzone{border:2px dashed rgba(200,160,88,0.35);border-radius:12px;padding:34px 20px;text-align:center;color:rgba(255,255,255,0.5);transition:all .15s;cursor:pointer;}
+.dropzone.over{border-color:#C8A058;background:rgba(200,160,88,0.07);color:#C8A058;}
+@media print{
+  body{background:#fff;color:#000;}
+  .no-print{display:none!important;}
+  .print-area{display:block!important;position:static!important;background:#fff!important;color:#000!important;}
+}
+@media(max-width:900px){
+  .grid-4{grid-template-columns:repeat(2,1fr)!important;}
+  .grid-3{grid-template-columns:repeat(2,1fr)!important;}
+}
+@media(max-width:760px){
+  body{font-size:15px;}
+  .sidebar{position:fixed!important;left:-280px!important;top:0!important;bottom:0!important;width:260px!important;z-index:50;transition:left .2s;box-shadow:18px 0 45px rgba(0,0,0,.45);}
+  .sidebar.open{left:0!important;}
+  .main-pad{padding:16px!important;max-width:none!important;width:100%!important;}
+  .grid-2,.grid-3,.grid-4{grid-template-columns:1fr!important;}
+  .card{border-radius:10px;}
+  .nav-link{padding:14px 18px;font-size:15px;}
+  .field{font-size:16px;padding:12px 13px;}
+  button{min-height:40px;}
+  h1{font-size:21px!important;line-height:1.25!important;}
+  .wordmark{letter-spacing:.22em;}
+  .tbl{font-size:13px;min-width:680px;}
+  .tbl th,.tbl td{padding:10px 9px;white-space:nowrap;}
+  .pill{font-size:11.5px;padding:4px 10px;}
+  .step-dot{width:28px;height:28px;}
+  .dropzone{padding:28px 14px;}
+}
+@media(max-width:520px){
+  .main-pad{padding:14px!important;}
+  .card{padding:16px!important;}
+  .tbl{min-width:620px;}
+  .btn-gold,.btn-ghost,.btn-danger{width:auto;}
+  input[type=password]{font-size:18px!important;}
+}
+@media(max-width:380px){
+  .tbl{min-width:580px;}
+  .main-pad{padding:12px!important;}
+}
+
+@supports(padding:max(0px)){
+  @media(max-width:760px){
+    .main-pad{padding-left:max(14px,env(safe-area-inset-left))!important;padding-right:max(14px,env(safe-area-inset-right))!important;}
+  }
+}
+</style>
+</head>
+<body>
+<div id="root">
+  <div style="height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:18px;">
+    <div style="width:42px;height:42px;border:3px solid rgba(200,160,88,0.2);border-top-color:#C8A058;border-radius:50%;animation:spin .8s linear infinite;"></div>
+    <div class="wordmark" style="font-size:15px;color:#C8A058;">Jobstar</div>
+  </div>
+</div>
+<script type="text/babel" data-presets="env,react">
+const {useState,useEffect,useRef,useMemo} = React;
+
+/* ===================== LEGISLATIE 2026 ===================== */
+const LAW = { CAS:0.25, CASS:0.10, IMP:0.10, CAM:0.0225, MIN:4050, NETAXABIL:300 };
+
+function deducerePersonala(brut, pers){
+  // deducere personala de baza, degresiva: maxim la salariul minim, 0 peste minim+2000
+  const proc = [0.20,0.25,0.30,0.35,0.45][Math.min(pers,4)];
+  if (brut > LAW.MIN + 2000) return 0;
+  if (brut <= LAW.MIN) return Math.round(LAW.MIN * proc);
+  const factor = 1 - (brut - LAW.MIN) / 2000;
+  return Math.round(LAW.MIN * proc * factor);
+}
+
+function calcSalariu(brut, pers, netaxabil){
+  brut = Math.max(0, Math.round(brut||0));
+  pers = pers||0;
+  const scutit = (netaxabil && brut >= LAW.MIN) ? LAW.NETAXABIL : 0;
+  const baza = Math.max(0, brut - scutit);
+  const cas = Math.round(baza * LAW.CAS);
+  const cass = Math.round(baza * LAW.CASS);
+  const dp = brut > 0 ? deducerePersonala(brut, pers) : 0;
+  const bazaImp = Math.max(0, baza - cas - cass - dp);
+  const impozit = Math.round(bazaImp * LAW.IMP);
+  const net = brut - cas - cass - impozit;
+  const cam = Math.round(brut * LAW.CAM);
+  return { brut, scutit, cas, cass, dp, impozit, net, cam, total: brut + cam };
+}
+
+const fmt = n => (n||0).toLocaleString('ro-RO');
+
+/* ===================== STORAGE ===================== */
+const store = {
+  get(k, fb){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : fb; }catch(e){ return fb; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+
+const monthKey = () => {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0');
+};
+const MONTHS = ['Ianuarie','Februarie','Martie','Aprilie','Mai','Iunie','Iulie','August','Septembrie','Octombrie','Noiembrie','Decembrie'];
+const monthLabel = () => { const d = new Date(); return MONTHS[d.getMonth()] + ' ' + d.getFullYear(); };
+
+/* ===================== DATE DEMO ===================== */
+const DEMO_FIRMS = [
+  { id:'f1', name:'Alfa Construct SRL', cui:'RO18234561', pin:'1111', contact:'Mihai Popescu', phone:'0722 111 222',
+    employees:[
+      {id:'a1', nume:'Ionescu Andrei', functie:'Sef santier', brut:8200, pers:1, netaxabil:false},
+      {id:'a2', nume:'Marin Vasile', functie:'Muncitor calificat', brut:5100, pers:2, netaxabil:false},
+      {id:'a3', nume:'Dobre Cristian', functie:'Muncitor calificat', brut:4900, pers:0, netaxabil:false},
+      {id:'a4', nume:'Stancu Florin', functie:'Muncitor necalificat', brut:4050, pers:1, netaxabil:true},
+      {id:'a5', nume:'Radu Elena', functie:'Contabil primar', brut:6300, pers:0, netaxabil:false}
+    ]},
+  { id:'f2', name:'Beta Tech SRL', cui:'RO29345672', pin:'2222', contact:'Ana Dumitrescu', phone:'0733 222 333',
+    employees:[
+      {id:'b1', nume:'Georgescu Paul', functie:'Programator', brut:14500, pers:0, netaxabil:false},
+      {id:'b2', nume:'Tudor Ioana', functie:'Designer', brut:11200, pers:1, netaxabil:false},
+      {id:'b3', nume:'Neagu Stefan', functie:'Tester', brut:9400, pers:0, netaxabil:false},
+      {id:'b4', nume:'Vlad Maria', functie:'Office manager', brut:6800, pers:2, netaxabil:false}
+    ]},
+  { id:'f3', name:'Gamma Services SRL', cui:'RO31456783', pin:'3333', contact:'Dan Cretu', phone:'0744 333 444',
+    employees:[
+      {id:'c1', nume:'Petrescu Adina', functie:'Agent curatenie', brut:4050, pers:0, netaxabil:true},
+      {id:'c2', nume:'Lupu Gabriel', functie:'Sofer', brut:5600, pers:3, netaxabil:false}
+    ]}
+];
+
+const DEMO_SETTINGS = { pinDirector:'1234', pinOperator:'5678', firma:'Jobstar Human Resources Expert SRL' };
+
+function loadFirms(){ return store.get('js-firms', null) || (store.set('js-firms', DEMO_FIRMS), DEMO_FIRMS); }
+function loadSettings(){ return store.get('js-settings', null) || (store.set('js-settings', DEMO_SETTINGS), DEMO_SETTINGS); }
+function loadFlux(){
+  const k = 'js-flux-' + monthKey();
+  return store.get(k, {});
+}
+function saveFlux(flux){ store.set('js-flux-' + monthKey(), flux); }
+
+const STEPS = ['Colectare','Calcul','Verificare','Finalizat'];
+const STEP_COLORS = ['#E3B36B','#7FA8E3','#B98AE0','#6BC78F'];
+
+/* ===================== ICONITE ===================== */
+const Ic = {
+  dash: <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>,
+  firms: <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1M9 13h1M14 9h1M14 13h1M10 21v-4h4v4"/></svg>,
+  flux: <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/></svg>,
+  set: <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.51 1.7 1.7 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9a1.7 1.7 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>,
+  out: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>,
+  doc: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>,
+  calc: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg>,
+  print: <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>,
+  plus: <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M12 5v14M5 12h14"/></svg>,
+  trash: <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>,
+  back: <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>,
+  up: <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>,
+  check: <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+};
+
+/* ===================== LOGIN ===================== */
+function Login({onLogin}){
+  const [mode, setMode] = useState(null); // 'admin' | 'client'
+  const [pin, setPin] = useState('');
+  const [err, setErr] = useState('');
+
+  const tryAdmin = () => {
+    const s = loadSettings();
+    if (pin === s.pinDirector) return onLogin({role:'director'});
+    if (pin === s.pinOperator) return onLogin({role:'operator'});
+    setErr('PIN incorect. Incearca din nou.');
+  };
+  const tryClient = () => {
+    const f = loadFirms().find(x => x.pin === pin);
+    if (f) return onLogin({role:'client', firmId:f.id});
+    setErr('PIN incorect. Verifica PIN-ul primit de la Jobstar.');
+  };
+
+  const card = (title, sub, m) => (
+    <div className="card" onClick={()=>{setMode(m);setErr('');setPin('');}}
+      style={{padding:'26px 24px',cursor:'pointer',textAlign:'left',flex:1,minWidth:220}}>
+      <div style={{fontSize:17,fontWeight:600,marginBottom:6}}>{title}</div>
+      <div style={{fontSize:13.5,color:'rgba(255,255,255,0.5)',lineHeight:1.5}}>{sub}</div>
+    </div>
+  );
+
+  return (
+    <div style={{minHeight:'100vh',display:'flex',alignItems:'center',justifyContent:'center',padding:20,
+      background:'radial-gradient(ellipse at 50% -10%, rgba(200,160,88,0.09), transparent 55%), #050D1A'}}>
+      <div className="fade-up" style={{width:'100%',maxWidth:560}}>
+        <div style={{textAlign:'center',marginBottom:40}}>
+          <div className="wordmark gold-text" style={{fontSize:30,marginBottom:10}}>Jobstar</div>
+          <div style={{fontSize:13,letterSpacing:'.18em',textTransform:'uppercase',color:'rgba(255,255,255,0.35)'}}>Human Resources Expert</div>
+        </div>
+
+        {!mode && (
+          <div style={{display:'flex',gap:14,flexWrap:'wrap'}}>
+            {card('Echipa Jobstar','Director sau operator HR. Acces complet la firme, calcule si flux lunar.','admin')}
+            {card('Portal client','Pentru firmele cliente. Trimiti documentele lunare si vezi stadiul lor.','client')}
+          </div>
+        )}
+
+        {mode && (
+          <div className="card fade-up" style={{padding:'30px 28px',maxWidth:400,margin:'0 auto'}}>
+            <div style={{fontSize:16,fontWeight:600,marginBottom:4}}>
+              {mode==='admin' ? 'Echipa Jobstar' : 'Portal client'}
+            </div>
+            <div style={{fontSize:13,color:'rgba(255,255,255,0.45)',marginBottom:20}}>
+              {mode==='admin' ? 'Introdu PIN-ul tau de acces.' : 'Introdu PIN-ul firmei tale.'}
+            </div>
+            <input className="field" type="password" inputMode="numeric" placeholder="PIN" value={pin}
+              autoFocus
+              onChange={e=>{setPin(e.target.value);setErr('');}}
+              onKeyDown={e=>{ if(e.key==='Enter') (mode==='admin'?tryAdmin():tryClient()); }}
+              style={{fontSize:20,letterSpacing:'.4em',textAlign:'center'}} />
+            {err && <div style={{color:'#E36B6B',fontSize:13,marginTop:10}}>{err}</div>}
+            <button className="btn-gold" style={{width:'100%',padding:'12px',fontSize:15,marginTop:18}}
+              onClick={mode==='admin'?tryAdmin:tryClient}>Intra in platforma</button>
+            <button className="btn-ghost" style={{width:'100%',padding:'10px',fontSize:13.5,marginTop:10}}
+              onClick={()=>setMode(null)}>Inapoi</button>
+          </div>
+        )}
+
+        <div style={{textAlign:'center',marginTop:34,fontSize:12,color:'rgba(255,255,255,0.25)'}}>
+          Demo: director 1234 · operator 5678 · clienti 1111 / 2222 / 3333
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ===================== LAYOUT ADMIN ===================== */
+function AdminLayout({role, onLogout}){
+  const [page, setPage] = useState('dash');
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [firms, setFirms] = useState(loadFirms());
+  const [flux, setFlux] = useState(loadFlux());
+
+  const updFirms = f => { setFirms(f); store.set('js-firms', f); };
+  const updFlux = f => { setFlux(f); saveFlux(f); };
+
+  const nav = [
+    {id:'dash', label:'Dashboard', ic:Ic.dash},
+    {id:'firms', label:'Firme cliente', ic:Ic.firms},
+    {id:'flux', label:'Flux lunar', ic:Ic.flux}
+  ];
+  if (role==='director') nav.push({id:'set', label:'Setari', ic:Ic.set});
+
+  return (
+    <div style={{display:'flex',minHeight:'100vh'}}>
+      <div className={'sidebar '+(menuOpen?'open':'')} style={{width:230,background:'#0A1628',borderRight:'1px solid rgba(200,160,88,0.12)',display:'flex',flexDirection:'column',flexShrink:0}}>
+        <div style={{padding:'26px 18px 22px'}}>
+          <div className="wordmark gold-text" style={{fontSize:17}}>Jobstar</div>
+          <div style={{fontSize:10.5,letterSpacing:'.14em',textTransform:'uppercase',color:'rgba(255,255,255,0.3)',marginTop:5}}>
+            {role==='director' ? 'Director' : 'Operator HR'}
+          </div>
+        </div>
+        <div style={{flex:1}}>
+          {nav.map(n =>
+            <div key={n.id} className={'nav-link '+(page===n.id?'active':'')}
+              onClick={()=>{setPage(n.id);setMenuOpen(false);}}>
+              {n.ic}<span>{n.label}</span>
+            </div>
+          )}
+        </div>
+        <div className="nav-link" onClick={onLogout} style={{borderTop:'1px solid rgba(255,255,255,0.06)'}}>
+          {Ic.out}<span>Iesire</span>
+        </div>
+      </div>
+
+      <div style={{flex:1,minWidth:0}}>
+        <div className="no-print" style={{display:'flex',alignItems:'center',gap:12,padding:'14px 22px',borderBottom:'1px solid rgba(255,255,255,0.05)'}}>
+          <button onClick={()=>setMenuOpen(!menuOpen)} className="btn-ghost"
+            style={{padding:'7px 12px',fontSize:14,display:'none'}} id="menu-btn">Meniu</button>
+          <div style={{fontSize:13.5,color:'rgba(255,255,255,0.4)'}}>{monthLabel()}</div>
+        </div>
+        <div className="main-pad" style={{padding:'26px 30px',maxWidth:1080}}>
+          {page==='dash' && <Dashboard firms={firms} flux={flux} go={setPage} />}
+          {page==='firms' && <Firms firms={firms} updFirms={updFirms} role={role} />}
+          {page==='flux' && <Flux firms={firms} flux={flux} updFlux={updFlux} />}
+          {page==='set' && role==='director' && <Settings />}
+        </div>
+      </div>
+      <style>{'@media(max-width:760px){#menu-btn{display:inline-block!important;}}'}</style>
+    </div>
+  );
+}
+
+/* ===================== DASHBOARD ===================== */
+function Dashboard({firms, flux, go}){
+  const totalAng = firms.reduce((s,f)=>s+f.employees.length,0);
+  const done = firms.filter(f => (flux[f.id]?.step ?? 0) === 3).length;
+  const totalNet = firms.reduce((s,f)=>s+f.employees.reduce((x,e)=>x+calcSalariu(e.brut,e.pers,e.netaxabil).net,0),0);
+  const totalCost = firms.reduce((s,f)=>s+f.employees.reduce((x,e)=>x+calcSalariu(e.brut,e.pers,e.netaxabil).total,0),0);
+
+  const chartData = firms.map(f=>({name:f.name.replace(' SRL',''), Angajati:f.employees.length}));
+  const R = window.Recharts;
+
+  const stat = (label, val, sub) => (
+    <div className="card" style={{padding:'20px 22px'}}>
+      <div style={{fontSize:11.5,letterSpacing:'.1em',textTransform:'uppercase',color:'rgba(255,255,255,0.4)',marginBottom:8,fontWeight:500}}>{label}</div>
+      <div style={{fontSize:27,fontWeight:700}}>{val}</div>
+      {sub && <div style={{fontSize:12.5,color:'rgba(200,160,88,0.8)',marginTop:4}}>{sub}</div>}
+    </div>
+  );
+
+  return (
+    <div className="fade-up">
+      <h1 style={{fontSize:23,fontWeight:600,marginBottom:22}}>Buna ziua! Iata situatia pe {monthLabel().toLowerCase()}.</h1>
+      <div className="grid-4" style={{display:'grid',gridTemplateColumns:'repeat(4,1fr)',gap:14,marginBottom:22}}>
+        {stat('Firme cliente', firms.length)}
+        {stat('Angajati total', totalAng)}
+        {stat('Flux finalizat', done + ' / ' + firms.length, done===firms.length ? 'Totul e gata' : 'In lucru')}
+        {stat('Fond net lunar', fmt(totalNet) + ' RON', 'Cost total: ' + fmt(totalCost) + ' RON')}
+      </div>
+
+      <div className="grid-2" style={{display:'grid',gridTemplateColumns:'1.2fr 1fr',gap:14}}>
+        <div className="card" style={{padding:'20px 22px'}}>
+          <div style={{fontSize:14.5,fontWeight:600,marginBottom:16}}>Angajati pe firma</div>
+          {R ? (
+            <R.ResponsiveContainer width="100%" height={210}>
+              <R.BarChart data={chartData}>
+                <R.CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
+                <R.XAxis dataKey="name" tick={{fill:'rgba(255,255,255,0.5)',fontSize:12}} />
+                <R.YAxis allowDecimals={false} tick={{fill:'rgba(255,255,255,0.5)',fontSize:12}} />
+                <R.Tooltip contentStyle={{background:'#0D1B30',border:'1px solid rgba(200,160,88,0.3)',borderRadius:8,color:'#fff'}} cursor={{fill:'rgba(200,160,88,0.06)'}} />
+                <R.Bar dataKey="Angajati" fill="#C8A058" radius={[5,5,0,0]} />
+              </R.BarChart>
+            </R.ResponsiveContainer>
+          ) : <div style={{color:'rgba(255,255,255,0.4)',fontSize:13}}>Graficul se incarca...</div>}
+        </div>
+
+        <div className="card" style={{padding:'20px 22px'}}>
+          <div style={{fontSize:14.5,fontWeight:600,marginBottom:16}}>Stadiul lunii pe firme</div>
+          {firms.map(f=>{
+            const st = flux[f.id]?.step ?? 0;
+            return (
+              <div key={f.id} style={{display:'flex',alignItems:'center',justifyContent:'space-between',padding:'10px 0',borderBottom:'1px solid rgba(255,255,255,0.05)'}}>
+                <div style={{fontSize:14}}>{f.name}</div>
+                <span className="pill" style={{background:STEP_COLORS[st]+'22',color:STEP_COLORS[st]}}>{STEPS[st]}</span>
+              </div>
+            );
+          })}
+          <button className="btn-ghost" style={{width:'100%',padding:'9px',fontSize:13.5,marginTop:14}} onClick={()=>go('flux')}>
+            Deschide fluxul lunar
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ===================== FIRME ===================== */
+function Firms({firms, updFirms, role}){
+  const [sel, setSel] = useState(null);
+  const [adding, setAdding] = useState(false);
+  const [nf, setNf] = useState({name:'',cui:'',pin:'',contact:'',phone:''});
+
+  const addFirm = () => {
+    if (!nf.name.trim() || !nf.pin.trim()) return;
+    const f = {...nf, id:'f'+Date.now(), employees:[]};
+    updFirms([...firms, f]);
+    setNf({name:'',cui:'',pin:'',contact:'',phone:''});
+    setAdding(false);
+  };
+  const delFirm = id => {
+    if (!window.confirm('Sigur stergi aceasta firma si toti angajatii ei?')) return;
+    updFirms(firms.filter(f=>f.id!==id));
+    setSel(null);
+  };
+
+  if (sel){
+    const firm = firms.find(f=>f.id===sel);
+    if (!firm) { setSel(null); return null; }
+    return <FirmDetail firm={firm} back={()=>setSel(null)} role={role}
+      updFirm={nf2 => updFirms(firms.map(f=>f.id===nf2.id?nf2:f))}
+      delFirm={()=>delFirm(firm.id)} />;
+  }
+
+  return (
+    <div className="fade-up">
+      <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:20}}>
+        <h1 style={{fontSize:23,fontWeight:600}}>Firme cliente</h1>
+        <button className="btn-gold" style={{padding:'9px 16px',fontSize:13.5,display:'flex',alignItems:'center',gap:7}} onClick={()=>setAdding(!adding)}>
+          {Ic.plus} Adauga firma
+        </button>
+      </div>
+
+      {adding && (
+        <div className="card fade-up" style={{padding:'22px',marginBottom:18}}>
+          <div className="grid-3" style={{display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:12}}>
+            <div><span className="lbl">Nume firma</span><input className="field" value={nf.name} onChange={e=>setNf({...nf,name:e.target.value})} placeholder="Ex: Delta Trans SRL" /></div>
+            <div><span className="lbl">CUI</span><input className="field" value={nf.cui} onChange={e=>setNf({...nf,cui:e.target.value})} placeholder="RO12345678" /></div>
+            <div><span className="lbl">PIN portal client</span><input className="field" value={nf.pin} onChange={e=>setNf({...nf,pin:e.target.value})} placeholder="4 cifre" /></div>
+            <div><span className="lbl">Persoana de contact</span><input className="field" value={nf.contact} onChange={e=>setNf({...nf,contact:e.target.value})} /></div>
+            <div><span className="lbl">Telefon</span><input className="field" value={nf.phone} onChange={e=>setNf({...nf,phone:e.target.value})} /></div>
+            <div style={{display:'flex',alignItems:'flex-end'}}>
+              <button className="btn-gold" style={{padding:'11px 18px',fontSize:14,width:'100%'}} onClick={addFirm}>Salveaza firma</button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      <div className="grid-3" style={{display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:14}}>
+        {firms.map(f=>(
+          <div key={f.id} className="card" style={{padding:'20px 22px',cursor:'pointer'}} onClick={()=>setSel(f.id)}>
+            <div style={{fontSize:15.5,fontWeight:600,marginBottom:4}}>{f.name}</div>
+            <div style={{fontSize:12.5,color:'rgba(255,255,255,0.4)',marginBottom:12}}>{f.cui}</div>
+            <div style={{fontSize:13,color:'rgba(255,255,255,0.6)'}}>{f.employees.length} angajati</div>
+            <div style={{fontSize:12.5,color:'rgba(200,160,88,0.8)',marginTop:6}}>PIN portal: {f.pin}</div>
+          </div>
+        ))}
+      </div>
+      {firms.length===0 && <div style={{color:'rgba(255,255,255,0.4)',fontSize:14,marginTop:8}}>Nicio firma inca. Adauga prima firma cu butonul de sus.</div>}
+    </div>
+  );
+}
+
+/* ===================== DETALIU FIRMA ===================== */
+function FirmDetail({firm, back, updFirm, delFirm, role}){
+  const [tab, setTab] = useState('ang'); // ang | stat | calc
+  const [adding, setAdding] = useState(false);
+  const [ne, setNe] = useState({nume:'',functie:'',brut:'',pers:0,netaxabil:false});
+
+  const addEmp = () => {
+    if (!ne.nume.trim() || !ne.brut) return;
+    const e = {...ne, id:'e'+Date.now(), brut:parseInt(ne.brut)||0, pers:parseInt(ne.pers)||0};
+    updFirm({...firm, employees:[...firm.employees, e]});
+    setNe({nume:'',functie:'',brut:'',pers:0,netaxabil:false});
+    setAdding(false);
+  };
+  const delEmp = id => {
+    if (!window.confirm('Stergi acest angajat?')) return;
+    updFirm({...firm, employees:firm.employees.filter(e=>e.id!==id)});
+  };
+
+  const rows = firm.employees.map(e => ({e, c: calcSalariu(e.brut, e.pers, e.netaxabil)}));
+  const tot = rows.reduce((s,r)=>({brut:s.brut+r.c.brut,cas:s.cas+r.c.cas,cass:s.cass+r.c.cass,imp:s.imp+r.c.impozit,net:s.net+r.c.net,cam:s.cam+r.c.cam,total:s.total+r.c.total}),{brut:0,cas:0,cass:0,imp:0,net:0,cam:0,total:0});
+
+  const tabBtn = (id, label) => (
+    <button onClick={()=>setTab(id)} className={tab===id?'btn-gold':'btn-ghost'} style={{padding:'8px 16px',fontSize:13.5}}>{label}</button>
+  );
+
+  return (
+    <div className="fade-up">
+      <div className="no-print">
+        <button className="btn-ghost" style={{padding:'7px 14px',fontSize:13,display:'flex',alignItems:'center',gap:7,marginBottom:16}} onClick={back}>{Ic.back} Toate firmele</button>
+        <div style={{display:'flex',alignItems:'flex-start',justifyContent:'space-between',flexWrap:'wrap',gap:10,marginBottom:18}}>
+          <div>
+            <h1 style={{fontSize:23,fontWeight:600}}>{firm.name}</h1>
+            <div style={{fontSize:13,color:'rgba(255,255,255,0.45)',marginTop:4}}>
+              {firm.cui} · {firm.contact} · {firm.phone} · PIN portal: <span style={{color:'#C8A058'}}>{firm.pin}</span>
+            </div>
+          </div>
+          {role==='director' && <button className="btn-danger" style={{padding:'8px 14px',fontSize:13}} onClick={delFirm}>Sterge firma</button>}
+        </div>
+        <div style={{display:'flex',gap:10,marginBottom:20,flexWrap:'wrap'}}>
+          {tabBtn('ang','Angajati')}
+          {tabBtn('stat','Stat de plata')}
+          {tabBtn('calc','Calculator salariu')}
+        </div>
+      </div>
+
+      {tab==='ang' && (
+        <div className="no-print">
+          <button className="btn-ghost" style={{padding:'8px 15px',fontSize:13.5,display:'flex',alignItems:'center',gap:7,marginBottom:14}} onClick={()=>setAdding(!adding)}>{Ic.plus} Adauga angajat</button>
+          {adding && (
+            <div className="card fade-up" style={{padding:'20px',marginBottom:16}}>
+              <div className="grid-3" style={{display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:12}}>
+                <div><span className="lbl">Nume complet</span><input className="field" value={ne.nume} onChange={e=>setNe({...ne,nume:e.target.value})} /></div>
+                <div><span className="lbl">Functie</span><input className="field" value={ne.functie} onChange={e=>setNe({...ne,functie:e.target.value})} /></div>
+                <div><span className="lbl">Salariu brut (RON)</span><input className="field" type="number" value={ne.brut} onChange={e=>setNe({...ne,brut:e.target.value})} /></div>
+                <div><span className="lbl">Persoane in intretinere</span><input className="field" type="number" min="0" value={ne.pers} onChange={e=>setNe({...ne,pers:e.target.value})} /></div>
+                <div style={{display:'flex',alignItems:'flex-end',gap:8}}>
+                  <label style={{display:'flex',alignItems:'center',gap:8,fontSize:13.5,color:'rgba(255,255,255,0.7)',padding:'11px 0',cursor:'pointer'}}>
+                    <input type="checkbox" checked={ne.netaxabil} onChange={e=>setNe({...ne,netaxabil:e.target.checked})} />
+                    300 RON netaxabil (salariu minim)
+                  </label>
+                </div>
+                <div style={{display:'flex',alignItems:'flex-end'}}>
+                  <button className="btn-gold" style={{padding:'11px 18px',fontSize:14,width:'100%'}} onClick={addEmp}>Salveaza angajat</button>
+                </div>
+              </div>
+            </div>
+          )}
+          <div className="card" style={{padding:'6px 4px',overflowX:'auto'}}>
+            <table className="tbl">
+              <thead><tr><th>Nume</th><th>Functie</th><th style={{textAlign:'right'}}>Brut</th><th style={{textAlign:'right'}}>Net</th><th style={{textAlign:'right'}}>Cost firma</th><th></th></tr></thead>
+              <tbody>
+                {rows.map(({e,c})=>(
+                  <tr key={e.id}>
+                    <td style={{fontWeight:500}}>{e.nume}</td>
+                    <td style={{color:'rgba(255,255,255,0.55)'}}>{e.functie}</td>
+                    <td style={{textAlign:'right'}}>{fmt(c.brut)}</td>
+                    <td style={{textAlign:'right',color:'#6BC78F',fontWeight:600}}>{fmt(c.net)}</td>
+                    <td style={{textAlign:'right',color:'rgba(255,255,255,0.6)'}}>{fmt(c.total)}</td>
+                    <td style={{textAlign:'right'}}><button className="btn-danger" style={{padding:'5px 9px',border:'none'}} onClick={()=>delEmp(e.id)}>{Ic.trash}</button></td>
+                  </tr>
+                ))}
+                {rows.length===0 && <tr><td colSpan="6" style={{color:'rgba(255,255,255,0.4)'}}>Niciun angajat inca.</td></tr>}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+
+      {tab==='stat' && <StatPlata firm={firm} rows={rows} tot={tot} />}
+      {tab==='calc' && <Calculator />}
+    </div>
+  );
+}
+
+/* ===================== STAT DE PLATA ===================== */
+function StatPlata({firm, rows, tot}){
+  return (
+    <div>
+      <div className="no-print" style={{marginBottom:14}}>
+        <button className="btn-gold" style={{padding:'9px 16px',fontSize:13.5,display:'flex',alignItems:'center',gap:8}} onClick={()=>window.print()}>
+          {Ic.print} Printeaza statul de plata
+        </button>
+      </div>
+      <div className="card print-area" style={{padding:'26px 28px',overflowX:'auto'}}>
+        <div style={{marginBottom:18}}>
+          <div style={{fontSize:17,fontWeight:700}}>Stat de plata · {monthLabel()}</div>
+          <div style={{fontSize:13,opacity:.6,marginTop:3}}>{firm.name} · {firm.cui}</div>
+        </div>
+        <table className="tbl" style={{minWidth:760}}>
+          <thead><tr>
+            <th>Nume</th><th>Functie</th>
+            <th style={{textAlign:'right'}}>Brut</th>
+            <th style={{textAlign:'right'}}>CAS 25%</th>
+            <th style={{textAlign:'right'}}>CASS 10%</th>
+            <th style={{textAlign:'right'}}>Impozit 10%</th>
+            <th style={{textAlign:'right'}}>Net</th>
+            <th style={{textAlign:'right'}}>CAM 2.25%</th>
+          </tr></thead>
+          <tbody>
+            {rows.map(({e,c})=>(
+              <tr key={e.id}>
+                <td style={{fontWeight:500}}>{e.nume}</td>
+                <td style={{opacity:.6}}>{e.functie}</td>
+                <td style={{textAlign:'right'}}>{fmt(c.brut)}</td>
+                <td style={{textAlign:'right'}}>{fmt(c.cas)}</td>
+                <td style={{textAlign:'right'}}>{fmt(c.cass)}</td>
+                <td style={{textAlign:'right'}}>{fmt(c.impozit)}</td>
+                <td style={{textAlign:'right',fontWeight:600}}>{fmt(c.net)}</td>
+                <td style={{textAlign:'right'}}>{fmt(c.cam)}</td>
+              </tr>
+            ))}
+            <tr style={{fontWeight:700}}>
+              <td>TOTAL</td><td></td>
+              <td style={{textAlign:'right'}}>{fmt(tot.brut)}</td>
+              <td style={{textAlign:'right'}}>{fmt(tot.cas)}</td>
+              <td style={{textAlign:'right'}}>{fmt(tot.cass)}</td>
+              <td style={{textAlign:'right'}}>{fmt(tot.imp)}</td>
+              <td style={{textAlign:'right'}}>{fmt(tot.net)}</td>
+              <td style={{textAlign:'right'}}>{fmt(tot.cam)}</td>
+            </tr>
+          </tbody>
+        </table>
+        <div style={{marginTop:16,fontSize:13.5}}>
+          Cost total angajator: <strong>{fmt(tot.total)} RON</strong> (brut + CAM)
+        </div>
+        <div style={{marginTop:10,fontSize:11.5,opacity:.5}}>
+          Calcul conform legislatiei in vigoare 2026: CAS 25%, CASS 10%, impozit pe venit 10%, deducere personala degresiva, CAM 2.25%. Salariu minim brut: {fmt(LAW.MIN)} RON.
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ===================== CALCULATOR ===================== */
+function Calculator(){
+  const [brut, setBrut] = useState(6000);
+  const [pers, setPers] = useState(0);
+  const [netax, setNetax] = useState(false);
+  const c = calcSalariu(brut, pers, netax);
+
+  const row = (label, val, accent) => (
+    <div style={{display:'flex',justifyContent:'space-between',padding:'9px 0',borderBottom:'1px solid rgba(255,255,255,0.06)'}}>
+      <span style={{fontSize:14,color:'rgba(255,255,255,0.6)'}}>{label}</span>
+      <span style={{fontSize:14.5,fontWeight:600,color:accent||'#fff'}}>{fmt(val)} RON</span>
+    </div>
+  );
+
+  return (
+    <div className="grid-2 no-print" style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:16}}>
+      <div className="card" style={{padding:'22px'}}>
+        <div style={{fontSize:15,fontWeight:600,marginBottom:18,display:'flex',alignItems:'center',gap:8}}>{Ic.calc} Date de intrare</div>
+        <span className="lbl">Salariu brut (RON)</span>
+        <input className="field" type="number" value={brut} onChange={e=>setBrut(parseInt(e.target.value)||0)} style={{marginBottom:16}} />
+        <span className="lbl">Persoane in intretinere</span>
+        <input className="field" type="number" min="0" max="6" value={pers} onChange={e=>setPers(parseInt(e.target.value)||0)} style={{marginBottom:16}} />
+        <label style={{display:'flex',alignItems:'center',gap:9,fontSize:13.5,color:'rgba(255,255,255,0.7)',cursor:'pointer'}}>
+          <input type="checkbox" checked={netax} onChange={e=>setNetax(e.target.checked)} />
+          Aplica 300 RON netaxabil (salariu minim)
+        </label>
+        <div style={{marginTop:18,fontSize:12,color:'rgba(255,255,255,0.35)',lineHeight:1.6}}>
+          Legislatie 2026: CAS 25% · CASS 10% · impozit 10% · CAM 2.25% · salariu minim {fmt(LAW.MIN)} RON · deducere personala degresiva pana la {fmt(LAW.MIN+2000)} RON.
+        </div>
+      </div>
+      <div className="card" style={{padding:'22px'}}>
+        <div style={{fontSize:15,fontWeight:600,marginBottom:14}}>Rezultat</div>
+        {row('Salariu brut', c.brut)}
+        {c.scutit>0 && row('Suma netaxabila', -c.scutit, '#7FA8E3')}
+        {row('CAS (pensie) 25%', -c.cas, '#E3B36B')}
+        {row('CASS (sanatate) 10%', -c.cass, '#E3B36B')}
+        {row('Deducere personala', c.dp, '#7FA8E3')}
+        {row('Impozit pe venit 10%', -c.impozit, '#E3B36B')}
+        <div style={{display:'flex',justifyContent:'space-between',padding:'14px 0 6px'}}>
+          <span style={{fontSize:15.5,fontWeight:600}}>Salariu net</span>
+          <span style={{fontSize:21,fontWeight:700,color:'#6BC78F'}}>{fmt(c.net)} RON</span>
+        </div>
+        <div style={{display:'flex',justifyContent:'space-between',paddingTop:10,borderTop:'1px solid rgba(200,160,88,0.18)',marginTop:8}}>
+          <span style={{fontSize:13.5,color:'rgba(255,255,255,0.55)'}}>Cost total angajator (CAM inclus)</span>
+          <span style={{fontSize:14.5,fontWeight:600,color:'#C8A058'}}>{fmt(c.total)} RON</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ===================== FLUX LUNAR ===================== */
+function Flux({firms, flux, updFlux}){
+  const setStep = (fid, step) => {
+    const cur = flux[fid] || {step:0, docs:[]};
+    updFlux({...flux, [fid]: {...cur, step}});
+  };
+
+  return (
+    <div className="fade-up">
+      <h1 style={{fontSize:23,fontWeight:600,marginBottom:6}}>Flux lunar · {monthLabel()}</h1>
+      <div style={{fontSize:13.5,color:'rgba(255,255,255,0.45)',marginBottom:22}}>
+        Fiecare firma trece prin 4 pasi: colectarea documentelor, calculul salariilor, verificarea si finalizarea.
+      </div>
+
+      {firms.map(f=>{
+        const fl = flux[f.id] || {step:0, docs:[]};
+        return (
+          <div key={f.id} className="card" style={{padding:'20px 22px',marginBottom:14}}>
+            <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',flexWrap:'wrap',gap:10,marginBottom:16}}>
+              <div>
+                <div style={{fontSize:15.5,fontWeight:600}}>{f.name}</div>
+                <div style={{fontSize:12.5,color:'rgba(255,255,255,0.4)',marginTop:2}}>
+                  {f.employees.length} angajati · {(fl.docs||[]).length} documente primite
+                </div>
+              </div>
+              <span className="pill" style={{background:STEP_COLORS[fl.step]+'22',color:STEP_COLORS[fl.step]}}>{STEPS[fl.step]}</span>
+            </div>
+
+            <div style={{display:'flex',alignItems:'center',gap:0,flexWrap:'wrap'}}>
+              {STEPS.map((s,i)=>(
+                <React.Fragment key={s}>
+                  <div onClick={()=>setStep(f.id, i)} title={'Marcheaza: '+s}
+                    style={{display:'flex',alignItems:'center',gap:8,cursor:'pointer',padding:'4px 2px'}}>
+                    <div className="step-dot" style={{
+                      background: i<=fl.step ? 'linear-gradient(135deg,#C8A058,#8A6428)' : 'rgba(255,255,255,0.07)',
+                      color: i<=fl.step ? '#050D1A' : 'rgba(255,255,255,0.4)'}}>
+                      {i<fl.step ? Ic.check : i+1}
+                    </div>
+                    <span style={{fontSize:13,color: i<=fl.step ? '#fff' : 'rgba(255,255,255,0.4)',fontWeight: i===fl.step?600:400}}>{s}</span>
+                  </div>
+                  {i<3 && <div style={{flex:1,minWidth:18,height:2,margin:'0 8px',background: i<fl.step ? 'rgba(200,160,88,0.6)' : 'rgba(255,255,255,0.08)'}} />}
+                </React.Fragment>
+              ))}
+            </div>
+
+            {(fl.docs||[]).length>0 && (
+              <div style={{marginTop:16,paddingTop:14,borderTop:'1px solid rgba(255,255,255,0.06)'}}>
+                <div style={{fontSize:12,letterSpacing:'.08em',textTransform:'uppercase',color:'rgba(255,255,255,0.4)',marginBottom:8,fontWeight:500}}>Documente primite de la client</div>
+                <div style={{display:'flex',flexWrap:'wrap',gap:8}}>
+                  {fl.docs.map((d,i)=>(
+                    <a key={i} href={d.data} download={d.name}
+                      style={{display:'flex',alignItems:'center',gap:7,fontSize:12.5,color:'#C8A058',background:'rgba(200,160,88,0.08)',padding:'6px 11px',borderRadius:7,textDecoration:'none'}}>
+                      {Ic.doc} {d.name}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+/* ===================== SETARI ===================== */
+function Settings(){
+  const [s, setS] = useState(loadSettings());
+  const [saved, setSaved] = useState(false);
+
+  const save = () => {
+    store.set('js-settings', s);
+    setSaved(true);
+    setTimeout(()=>setSaved(false), 2200);
+  };
+  const resetDemo = () => {
+    if (!window.confirm('Atentie: se sterg TOATE datele si platforma revine la versiunea demo. Continui?')) return;
+    Object.keys(localStorage).filter(k=>k.startsWith('js-')).forEach(k=>localStorage.removeItem(k));
+    window.location.reload();
+  };
+
+  return (
+    <div className="fade-up" style={{maxWidth:560}}>
+      <h1 style={{fontSize:23,fontWeight:600,marginBottom:22}}>Setari</h1>
+      <div className="card" style={{padding:'24px',marginBottom:16}}>
+        <span className="lbl">Numele firmei tale</span>
+        <input className="field" value={s.firma} onChange={e=>setS({...s,firma:e.target.value})} style={{marginBottom:16}} />
+        <span className="lbl">PIN director</span>
+        <input className="field" value={s.pinDirector} onChange={e=>setS({...s,pinDirector:e.target.value})} style={{marginBottom:16}} />
+        <span className="lbl">PIN operator HR</span>
+        <input className="field" value={s.pinOperator} onChange={e=>setS({...s,pinOperator:e.target.value})} style={{marginBottom:18}} />
+        <button className="btn-gold" style={{padding:'11px 20px',fontSize:14}} onClick={save}>
+          {saved ? 'Salvat!' : 'Salveaza setarile'}
+        </button>
+      </div>
+      <div className="card" style={{padding:'24px',borderColor:'rgba(227,107,107,0.3)'}}>
+        <div style={{fontSize:14.5,fontWeight:600,marginBottom:6,color:'#E36B6B'}}>Zona periculoasa</div>
+        <div style={{fontSize:13,color:'rgba(255,255,255,0.5)',marginBottom:14,lineHeight:1.5}}>
+          Sterge toate firmele, angajatii si documentele si readuce platforma la datele demo initiale.
+        </div>
+        <button className="btn-danger" style={{padding:'10px 18px',fontSize:13.5}} onClick={resetDemo}>Reseteaza la demo</button>
+      </div>
+    </div>
+  );
+}
+
+/* ===================== PORTAL CLIENT ===================== */
+function ClientPortal({firmId, onLogout}){
+  const [firms] = useState(loadFirms());
+  const [flux, setFlux] = useState(loadFlux());
+  const [over, setOver] = useState(false);
+  const fileRef = useRef(null);
+  const firm = firms.find(f=>f.id===firmId);
+  if (!firm) { onLogout(); return null; }
+
+  const fl = flux[firm.id] || {step:0, docs:[]};
+
+  const addFiles = files => {
+    const arr = Array.from(files).slice(0, 10);
+    let pending = arr.length;
+    const newDocs = [];
+    arr.forEach(file=>{
+      if (file.size > 4*1024*1024){ pending--; window.alert('Fisierul "'+file.name+'" depaseste 4 MB si nu a fost incarcat.'); if(pending===0) commit(newDocs); return; }
+      const r = new FileReader();
+      r.onload = () => {
+        newDocs.push({name:file.name, size:file.size, data:r.result, date:new Date().toISOString()});
+        pending--;
+        if (pending===0) commit(newDocs);
+      };
+      r.onerror = () => { pending--; if(pending===0) commit(newDocs); };
+      r.readAsDataURL(file);
+    });
+  };
+  const commit = newDocs => {
+    if (!newDocs.length) return;
+    const cur = flux[firm.id] || {step:0, docs:[]};
+    const upd = {...flux, [firm.id]: {...cur, docs:[...(cur.docs||[]), ...newDocs]}};
+    setFlux(upd); saveFlux(upd);
+  };
+  const delDoc = i => {
+    const cur = flux[firm.id] || {step:0, docs:[]};
+    const upd = {...flux, [firm.id]: {...cur, docs:cur.docs.filter((_,x)=>x!==i)}};
+    setFlux(upd); saveFlux(upd);
+  };
+  const confirmSent = () => {
+    const cur = flux[firm.id] || {step:0, docs:[]};
+    if (cur.step===0){
+      const upd = {...flux, [firm.id]: {...cur, step:1}};
+      setFlux(upd); saveFlux(upd);
+    }
+  };
+
+  return (
+    <div style={{minHeight:'100vh',background:'radial-gradient(ellipse at 50% -10%, rgba(200,160,88,0.07), transparent 50%), #050D1A'}}>
+      <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',padding:'16px 24px',borderBottom:'1px solid rgba(255,255,255,0.06)'}}>
+        <div className="wordmark gold-text" style={{fontSize:15}}>Jobstar</div>
+        <button className="btn-ghost" style={{padding:'7px 14px',fontSize:13,display:'flex',alignItems:'center',gap:7}} onClick={onLogout}>{Ic.out} Iesire</button>
+      </div>
+
+      <div className="fade-up" style={{maxWidth:680,margin:'0 auto',padding:'30px 20px'}}>
+        <h1 style={{fontSize:22,fontWeight:600,marginBottom:4}}>Buna ziua, {firm.name}!</h1>
+        <div style={{fontSize:13.5,color:'rgba(255,255,255,0.45)',marginBottom:24}}>Luna curenta: {monthLabel()}</div>
+
+        <div className="card" style={{padding:'20px 22px',marginBottom:16}}>
+          <div style={{fontSize:14.5,fontWeight:600,marginBottom:14}}>Stadiul salariilor tale</div>
+          <div style={{display:'flex',alignItems:'center',flexWrap:'wrap'}}>
+            {STEPS.map((s,i)=>(
+              <React.Fragment key={s}>
+                <div style={{display:'flex',alignItems:'center',gap:7,padding:'4px 0'}}>
+                  <div className="step-dot" style={{
+                    width:26,height:26,fontSize:12,
+                    background: i<=fl.step ? 'linear-gradient(135deg,#C8A058,#8A6428)' : 'rgba(255,255,255,0.07)',
+                    color: i<=fl.step ? '#050D1A' : 'rgba(255,255,255,0.4)'}}>
+                    {i<fl.step ? Ic.check : i+1}
+                  </div>
+                  <span style={{fontSize:12.5,color: i<=fl.step ? '#fff' : 'rgba(255,255,255,0.4)'}}>{s}</span>
+                </div>
+                {i<3 && <div style={{flex:1,minWidth:12,height:2,margin:'0 7px',background: i<fl.step ? 'rgba(200,160,88,0.6)' : 'rgba(255,255,255,0.08)'}} />}
+              </React.Fragment>
+            ))}
+          </div>
+          {fl.step===3 && <div style={{marginTop:14,fontSize:13.5,color:'#6BC78F'}}>Salariile lunii sunt finalizate. Multumim!</div>}
+        </div>
+
+        <div className="card" style={{padding:'20px 22px',marginBottom:16}}>
+          <div style={{fontSize:14.5,fontWeight:600,marginBottom:6}}>Trimite documentele lunare</div>
+          <div style={{fontSize:13,color:'rgba(255,255,255,0.5)',marginBottom:16,lineHeight:1.5}}>
+            Pontaje, concedii, modificari de personal — orice document de care avem nevoie pentru calculul salariilor. Maxim 4 MB per fisier.
+          </div>
+          <div className={'dropzone '+(over?'over':'')}
+            onClick={()=>fileRef.current && fileRef.current.click()}
+            onDragOver={e=>{e.preventDefault();setOver(true);}}
+            onDragLeave={()=>setOver(false)}
+            onDrop={e=>{e.preventDefault();setOver(false);addFiles(e.dataTransfer.files);}}>
+            <div style={{display:'flex',flexDirection:'column',alignItems:'center',gap:10}}>
+              {Ic.up}
+              <div style={{fontSize:14}}>Trage fisierele aici sau apasa pentru a alege</div>
+            </div>
+          </div>
+          <input ref={fileRef} type="file" multiple style={{display:'none'}} onChange={e=>{addFiles(e.target.files); e.target.value='';}} />
+
+          {(fl.docs||[]).length>0 && (
+            <div style={{marginTop:16}}>
+              {fl.docs.map((d,i)=>(
+                <div key={i} style={{display:'flex',alignItems:'center',justifyContent:'space-between',padding:'9px 0',borderBottom:'1px solid rgba(255,255,255,0.05)'}}>
+                  <div style={{display:'flex',alignItems:'center',gap:9,fontSize:13.5,minWidth:0}}>
+                    <span style={{color:'#C8A058',flexShrink:0}}>{Ic.doc}</span>
+                    <span style={{overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{d.name}</span>
+                    <span style={{color:'rgba(255,255,255,0.35)',fontSize:12,flexShrink:0}}>{Math.round(d.size/1024)} KB</span>
+                  </div>
+                  <button className="btn-danger" style={{padding:'4px 8px',border:'none',flexShrink:0}} onClick={()=>delDoc(i)}>{Ic.trash}</button>
+                </div>
+              ))}
+              {fl.step===0 && (
+                <button className="btn-gold" style={{width:'100%',padding:'12px',fontSize:14.5,marginTop:16}} onClick={confirmSent}>
+                  Am trimis toate documentele lunii
+                </button>
+              )}
+            </div>
+          )}
+        </div>
+
+        <div style={{fontSize:12.5,color:'rgba(255,255,255,0.3)',textAlign:'center',lineHeight:1.6}}>
+          Ai intrebari? Scrie-ne pe WhatsApp — raspundem rapid.
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ===================== APP ===================== */
+function App(){
+  const [session, setSession] = useState(store.get('js-session', null));
+
+  useEffect(()=>{ loadFirms(); loadSettings(); },[]);
+
+  const login = s => { setSession(s); store.set('js-session', s); };
+  const logout = () => { setSession(null); localStorage.removeItem('js-session'); };
+
+  if (!session) return <Login onLogin={login} />;
+  if (session.role==='client') return <ClientPortal firmId={session.firmId} onLogout={logout} />;
+  return <AdminLayout role={session.role} onLogout={logout} />;
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>
